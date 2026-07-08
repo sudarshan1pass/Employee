@@ -45,8 +45,7 @@ const onSubmit = async (formData) => {
     
   } catch (error) {
     console.log("Error:", error);
-  } finally{
-    
+    toast.error("Cannot connect to the server. Please try again.");
   }
 };
 

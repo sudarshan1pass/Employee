@@ -18,13 +18,17 @@ const router = require("./Routes/router");
 app.use("/api/v1", router);
 
 const ConnectDB = require("./Config/database");
-ConnectDB();
-
 
 app.get("/", (req, res) => {
   res.send("Employee app is running");
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+const startServer = async () => {
+  await ConnectDB();
+
+  app.listen(port, () => {
+    console.log(`Server is running on http://localhost:${port}`);
+  });
+};
+
+startServer();

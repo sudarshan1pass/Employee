@@ -3,7 +3,7 @@ const dns = require("node:dns");
 
 const connectDB = async () => {
   try {
-<<<<<<< HEAD
+
     const mongoUrl = process.env.MONGO_URL || process.env.MONGO_PUBLIC_URL;
 
     if (!mongoUrl) {

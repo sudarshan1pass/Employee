@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: employee-backend
+    runtime: node
+    plan: free
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://employee-one-psi.vercel.app
+      - key: MONGO_URL
+        sync: false

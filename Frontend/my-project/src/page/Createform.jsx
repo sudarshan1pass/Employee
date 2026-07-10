@@ -1,56 +1,46 @@
-import React, { useEffect } from "react";
-import { useSelector, useDispatch } from 'react-redux'
+import React from "react";
+import { useDispatch } from "react-redux";
 import { useForm } from "react-hook-form";
-import { setStoredata,deleteEmployee } from "../Redux/createformSlice";
+import { setStoredata } from "../Redux/createformSlice";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router"
-const API_URL = import.meta.env.VITE_API_URL;
-
+import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config/api";
 
 const Createform = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors }, 
+    formState: { errors },
   } = useForm();
 
-  let navigate = useNavigate();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
+  const onSubmit = async (formData) => {
+    try {
+      const res = await fetch(`${API_URL}/api/v1/createEmp`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
+      const data = await res.json();
 
-  const dispatch=useDispatch() 
+      if (!res.ok || !data.success) {
+        toast.error(data.message || "Something went wrong");
+        return;
+      }
 
-const onSubmit = async (formData) => { 
-  try {
-     const res = await fetch(`${API_URL}/api/v1/createEmp`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    });
-
-    const data = await res.json();
-    console.log(data);   
-
-    if (!res.ok || !data.success) {
-  toast.error(data.message || "Something went wrong");
-  return;
-}
-    
-    dispatch(setStoredata(data.data)) 
-    
-    toast.success("Employee added successfully!");
-    navigate("/")
-    
-  } catch (error) {
-    console.log("Error:", error);
-    toast.error("Cannot connect to the server. Please try again.");
-  }
-};
-
-
-  
+      dispatch(setStoredata(data.data));
+      toast.success("Employee added successfully!");
+      navigate("/");
+    } catch (error) {
+      console.log("Error:", error);
+      toast.error("Cannot connect to the server. Please try again.");
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
@@ -131,10 +121,9 @@ const onSubmit = async (formData) => {
 
         <button className="w-full mt-6 cursor-pointer bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold">
           Submit
-        </button> 
+        </button>
       </form>
 
-      {/* Tailwind reusable classes */}
       <style jsx>{`
         .input {
           width: 100%;
@@ -142,7 +131,6 @@ const onSubmit = async (formData) => {
           padding: 12px;
           border-radius: 10px;
           outline: none;
-           
         }
         .input:focus {
           border-color: #2563eb;
@@ -150,9 +138,6 @@ const onSubmit = async (formData) => {
         .error {
           color: red;
           font-size: 12px;
-        .inputerror{
-          border:2px solid red;
-        }
         }
       `}</style>
     </div>

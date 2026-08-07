@@ -1,3 +1,4 @@
+const mongoose = require("mongoose")
 const Emp=require("../Model/Employee")
 
 exports.CreateEmp=async(req,res)=>{
@@ -111,11 +112,27 @@ exports.updateEmp=async(req,res)=>{
 exports.deleteEmp=async(req,res)=>{
     try{
         const empid=req.params.id
-        await Emp.findByIdAndDelete(empid)
+
+        if(!mongoose.Types.ObjectId.isValid(empid)){
+            return res.status(400).json({
+                success:false,
+                message:"invalid employee id"
+            })
+        }
+
+        const deletedEmp = await Emp.findByIdAndDelete(empid)
+
+        if(!deletedEmp){
+            return res.status(404).json({
+                success:false,
+                message:"employee not found"
+            })
+        }
+
         res.status(200).json({
             success:true,
-            message:"employee deleted successfully"
-
+            message:"employee deleted successfully",
+            data:deletedEmp
         })  
     }
     catch(error){
